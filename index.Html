@@ -1,0 +1,517 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>الربح من المشاهدات</title>
+    <style>
+        body {
+            background-color: #2c2c2c;
+            color: #e0e0e0;
+            font-family: 'Arial', sans-serif;
+            margin: 0;
+            padding: 0;
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+        }
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 10px;
+            background-color: #3a3a3a;
+        }
+        .header h1 {
+            margin: 0;
+            font-size: 24px;
+            font-weight: bold;
+            color: #f0f0f0;
+            flex-grow: 1;
+            text-align: center;
+        }
+        .lang-select {
+            background-color: #555;
+            color: white;
+            border: none;
+            padding: 8px 12px;
+            border-radius: 5px;
+            cursor: pointer;
+            outline: none;
+        }
+        .lang-select:hover {
+            background-color: #777;
+        }
+        .container {
+            display: flex;
+            flex-direction: row-reverse;
+            flex: 1;
+            padding: 10px;
+        }
+        .right-panel {
+            width: 250px;
+            padding: 10px;
+            background-color: #3a3a3a;
+            border-radius: 8px;
+            margin-left: 10px;
+            display: flex;
+            flex-direction: column;
+        }
+        .scrollable-links {
+            flex: 1;
+            overflow-y: auto;
+            margin-top: 10px;
+            padding-right: 5px;
+        }
+        .scrollable-links::-webkit-scrollbar {
+            width: 8px;
+        }
+        .scrollable-links::-webkit-scrollbar-thumb {
+            background-color: #555;
+            border-radius: 4px;
+        }
+        .scrollable-links::-webkit-scrollbar-track {
+            background-color: #333;
+        }
+        .link-input {
+            width: calc(100% - 22px);
+            padding: 5px 10px;
+            margin-bottom: 5px;
+            background-color: #444;
+            color: #fff;
+            border: 1px solid #666;
+            border-radius: 4px;
+        }
+        .link-input:focus {
+            outline: none;
+            border-color: #888;
+        }
+        .center-panel {
+            flex: 1;
+            padding: 10px;
+            display: flex;
+            flex-direction: column;
+        }
+        .controls {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-bottom: 10px;
+            border-bottom: 1px solid #444;
+            margin-bottom: 10px;
+        }
+        .controls select, .controls button {
+            background-color: #555;
+            color: white;
+            border: none;
+            padding: 8px 12px;
+            border-radius: 5px;
+            cursor: pointer;
+            outline: none;
+        }
+        .controls select:hover, .controls button:hover {
+            background-color: #777;
+        }
+        .video-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 5px; /* Reduced gap */
+            flex: 1;
+            overflow-y: auto;
+        }
+        .video-player {
+            width: 100%;
+            height: 150px;
+            background-color: #000;
+        }
+        .footer {
+            text-align: center;
+            padding: 10px;
+            font-size: 14px;
+            color: #aaa;
+            border-top: 1px solid #444;
+            margin-top: 10px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        .footer-buttons {
+            display: flex;
+            gap: 10px;
+            margin-top: 10px;
+        }
+        @media (max-width: 768px) {
+            .container {
+                flex-direction: column-reverse;
+            }
+            .right-panel {
+                width: auto;
+                margin-left: 0;
+                margin-top: 10px;
+            }
+            .video-grid {
+                grid-template-columns: 1fr;
+                gap: 5px;
+            }
+            .video-player {
+                height: 200px;
+            }
+        }
+        .start-button {
+            background-color: #007bff;
+        }
+        .start-button:hover {
+            background-color: #0056b3;
+        }
+        .clear-button {
+            background-color: #dc3545;
+            margin-top: 10px;
+        }
+        .clear-button:hover {
+            background-color: #c82333;
+        }
+        .exit-button {
+            background-color: #6c757d;
+            border: none;
+            color: white;
+            padding: 8px 12px;
+            border-radius: 5px;
+            cursor: pointer;
+            outline: none;
+        }
+        .exit-button:hover {
+            background-color: #5a6268;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="header">
+        <select id="lang-select" class="lang-select">
+            <option value="ar">العربية</option>
+            <option value="en">English</option>
+            <option value="fr">Français</option>
+            <option value="es">Español</option>
+            <option value="ru">Русский</option>
+        </select>
+        <h1 data-lang-key="title">الربح من المشاهدات</h1>
+        <div></div> </div>
+
+    <div class="container">
+        <div class="right-panel">
+            <label data-lang-key="links_label">تحميل روابط فيديو / شورت</label>
+            <div class="scrollable-links">
+                <input type="text" class="link-input" placeholder="الرابط 1">
+                <input type="text" class="link-input" placeholder="الرابط 2">
+                <input type="text" class="link-input" placeholder="الرابط 3">
+                <input type="text" class="link-input" placeholder="الرابط 4">
+                <input type="text" class="link-input" placeholder="الرابط 5">
+                <input type="text" class="link-input" placeholder="الرابط 6">
+                <input type="text" class="link-input" placeholder="الرابط 7">
+                <input type="text" class="link-input" placeholder="الرابط 8">
+                <input type="text" class="link-input" placeholder="الرابط 9">
+                <input type="text" class="link-input" placeholder="الرابط 10">
+                <input type="text" class="link-input" placeholder="الرابط 11">
+                <input type="text" class="link-input" placeholder="الرابط 12">
+                <input type="text" class="link-input" placeholder="الرابط 13">
+                <input type="text" class="link-input" placeholder="الرابط 14">
+                <input type="text" class="link-input" placeholder="الرابط 15">
+                <input type="text" class="link-input" placeholder="الرابط 16">
+                <input type="text" class="link-input" placeholder="الرابط 17">
+                <input type="text" class="link-input" placeholder="الرابط 18">
+                <input type="text" class="link-input" placeholder="الرابط 19">
+                <input type="text" class="link-input" placeholder="الرابط 20">
+                <input type="text" class="link-input" placeholder="الرابط 21">
+                <input type="text" class="link-input" placeholder="الرابط 22">
+                <input type="text" class="link-input" placeholder="الرابط 23">
+                <input type="text" class="link-input" placeholder="الرابط 24">
+                <input type="text" class="link-input" placeholder="الرابط 25">
+                <input type="text" class="link-input" placeholder="الرابط 26">
+                <input type="text" class="link-input" placeholder="الرابط 27">
+                <input type="text" class="link-input" placeholder="الرابط 28">
+                <input type="text" class="link-input" placeholder="الرابط 29">
+                <input type="text" class="link-input" placeholder="الرابط 30">
+                <input type="text" class="link-input" placeholder="الرابط 31">
+                <input type="text" class="link-input" placeholder="الرابط 32">
+                <input type="text" class="link-input" placeholder="الرابط 33">
+                <input type="text" class="link-input" placeholder="الرابط 34">
+                <input type="text" class="link-input" placeholder="الرابط 35">
+                <input type="text" class="link-input" placeholder="الرابط 36">
+                <input type="text" class="link-input" placeholder="الرابط 37">
+                <input type="text" class="link-input" placeholder="الرابط 38">
+                <input type="text" class="link-input" placeholder="الرابط 39">
+                <input type="text" class="link-input" placeholder="الرابط 40">
+                <input type="text" class="link-input" placeholder="الرابط 41">
+                <input type="text" class="link-input" placeholder="الرابط 42">
+                <input type="text" class="link-input" placeholder="الرابط 43">
+                <input type="text" class="link-input" placeholder="الرابط 44">
+                <input type="text" class="link-input" placeholder="الرابط 45">
+                <input type="text" class="link-input" placeholder="الرابط 46">
+                <input type="text" class="link-input" placeholder="الرابط 47">
+                <input type="text" class="link-input" placeholder="الرابط 48">
+                <input type="text" class="link-input" placeholder="الرابط 49">
+                <input type="text" class="link-input" placeholder="الرابط 50">
+            </div>
+            <button class="start-button" onclick="loadVideosAndStartPlayback()" data-lang-key="load_button">تحميل وتشغيل</button>
+            <button class="clear-button" onclick="clearAllLinks()" data-lang-key="clear_button">حذف جميع الروابط</button>
+        </div>
+
+        <div class="center-panel">
+            <div class="controls">
+                <select id="video-select">
+                    <option value="sequential" data-lang-key="play_sequential">تشغيل منتظم</option>
+                    <option value="random" data-lang-key="play_random">تشغيل عشوائي</option>
+                </select>
+                <button onclick="startPlayback()" data-lang-key="start_button">بدء التشغيل</button>
+            </div>
+            <div class="video-grid">
+                <div class="video-player"></div>
+                <div class="video-player"></div>
+                <div class="video-player"></div>
+                <div class="video-player"></div>
+            </div>
+        </div>
+    </div>
+
+    <div class="footer">
+        <p>by Julian. Dz</p>
+        <div class="footer-buttons">
+            <button class="exit-button" onclick="exitPage()" data-lang-key="exit_button">خروج</button>
+        </div>
+    </div>
+
+    <script>
+        const translations = {
+            ar: {
+                title: 'الربح من المشاهدات',
+                links_label: 'تحميل روابط فيديو / شورت',
+                load_button: 'تحميل وتشغيل',
+                clear_button: 'حذف جميع الروابط',
+                play_sequential: 'تشغيل منتظم',
+                play_random: 'تشغيل عشوائي',
+                start_button: 'بدء التشغيل',
+                exit_button: 'خروج',
+                alert_no_links: 'الرجاء إدخال روابط يوتيوب صالحة في القائمة اليمنى.'
+            },
+            en: {
+                title: 'Monetize Views',
+                links_label: 'Upload Video / Short Links',
+                load_button: 'Load and Play',
+                clear_button: 'Clear All Links',
+                play_sequential: 'Sequential Play',
+                play_random: 'Random Play',
+                start_button: 'Start Playback',
+                exit_button: 'Exit',
+                alert_no_links: 'Please enter valid YouTube links in the right list.'
+            },
+            fr: {
+                title: 'Gagner de l\'argent avec les vues',
+                links_label: 'Télécharger des liens de vidéos / shorts',
+                load_button: 'Charger et lire',
+                clear_button: 'Effacer tous les liens',
+                play_sequential: 'Lecture séquentielle',
+                play_random: 'Lecture aléatoire',
+                start_button: 'Démarrer la lecture',
+                exit_button: 'Sortir',
+                alert_no_links: 'Veuillez saisir des liens YouTube valides dans la liste de droite.'
+            },
+            es: {
+                title: 'Ganar dinero con las vistas',
+                links_label: 'Subir enlaces de videos / shorts',
+                load_button: 'Cargar y reproducir',
+                clear_button: 'Borrar todos los enlaces',
+                play_sequential: 'Reproducción secuencial',
+                play_random: 'Reproducción aleatoria',
+                start_button: 'Iniciar reproducción',
+                exit_button: 'Salir',
+                alert_no_links: 'Por favor, introduzca enlaces de YouTube válidos en la lista de la derecha.'
+            },
+            ru: {
+                title: 'Заработок на просмотрах',
+                links_label: 'Загрузить ссылки на видео / шорты',
+                load_button: 'Загрузить и воспроизвести',
+                clear_button: 'Очистить все ссылки',
+                play_sequential: 'Последовательное воспроизведение',
+                play_random: 'Случайное воспроизведение',
+                start_button: 'Начать воспроизведение',
+                alert_no_links: 'Пожалуйста, введите действительные ссылки YouTube в правом списке.'
+            }
+        };
+
+        const videoPlayersDivs = document.querySelectorAll('.video-player');
+        const linkInputs = document.querySelectorAll('.link-input');
+        const videoSelect = document.getElementById('video-select');
+        const langSelect = document.getElementById('lang-select');
+        let videoLinks = [];
+        let players = [];
+        let playerSequentialIndexes = {}; 
+
+        function applyTranslation(lang) {
+            document.documentElement.lang = lang;
+            document.documentElement.dir = lang === 'ar' ? 'rtl' : 'ltr';
+
+            const elements = document.querySelectorAll('[data-lang-key]');
+            elements.forEach(element => {
+                const key = element.getAttribute('data-lang-key');
+                if (translations[lang] && translations[lang][key]) {
+                    if (element.tagName === 'INPUT') {
+                        element.placeholder = translations[lang][key];
+                    } else if (element.tagName === 'OPTION') {
+                        element.textContent = translations[lang][key];
+                    } else {
+                        element.textContent = translations[lang][key];
+                    }
+                }
+            });
+        }
+
+        langSelect.addEventListener('change', (event) => {
+            applyTranslation(event.target.value);
+        });
+
+        document.addEventListener('DOMContentLoaded', () => {
+            const savedLinks = localStorage.getItem('youtubeLinks');
+            if (savedLinks) {
+                videoLinks = JSON.parse(savedLinks);
+                videoLinks.forEach((link, index) => {
+                    if (linkInputs[index]) {
+                        linkInputs[index].value = link;
+                    }
+                });
+            }
+            applyTranslation('ar');
+        });
+
+        // تحميل مكتبة YouTube IFrame Player API
+        const tag = document.createElement('script');
+        tag.src = "https://www.youtube.com/iframe_api";
+        const firstScriptTag = document.getElementsByTagName('script')[0];
+        firstScriptTag.parentNode.insertBefore(tag, firstScriptTag);
+
+        function onYouTubeIframeAPIReady() {
+            videoPlayersDivs.forEach((playerDiv, index) => {
+                const playerId = `player-${index}`;
+                playerDiv.id = playerId;
+
+                players.push(new YT.Player(playerId, {
+                    width: '100%',
+                    height: '100%',
+                    events: {
+                        'onStateChange': onPlayerStateChange
+                    }
+                }));
+                // Initialize sequential index for each player
+                playerSequentialIndexes[playerId] = index;
+            });
+            if (videoLinks.length > 0) {
+                startPlayback();
+            }
+        }
+
+        function onPlayerStateChange(event) {
+            // Check if the video ended
+            if (event.data === YT.PlayerState.ENDED) {
+                const player = event.target;
+                const playMode = videoSelect.value;
+                playNextVideoInPlayer(player, playMode);
+            }
+        }
+
+        function saveLinks() {
+            const currentLinks = Array.from(linkInputs).map(input => input.value);
+            localStorage.setItem('youtubeLinks', JSON.stringify(currentLinks));
+        }
+
+        function extractVideoId(url) {
+            let videoId = null;
+            const regex = /(?:youtu\.be\/|youtube\.com\/(?:[^\/]+\/.+\/|(?:v|e(?:mbed)?)\/|.*[?&]v=))([^"&?\/\s]{11})/;
+            const shortsRegex = /(?:youtube\.com\/shorts\/)([^"&?\/\s]{11})/;
+            
+            const match = url.match(regex) || url.match(shortsRegex);
+            if (match) {
+                videoId = match[1];
+            }
+            return videoId;
+        }
+
+        function playNextVideoInPlayer(player, playMode) {
+            if (videoLinks.length === 0) {
+                player.loadVideoById('');
+                return;
+            }
+
+            let nextLink;
+            let videoId;
+            const playerId = player.h.id;
+
+            if (playMode === 'random') {
+                const randomIndex = Math.floor(Math.random() * videoLinks.length);
+                nextLink = videoLinks[randomIndex];
+            } else { // sequential
+                if (playerSequentialIndexes[playerId] === undefined) {
+                    playerSequentialIndexes[playerId] = 0;
+                }
+                nextLink = videoLinks[playerSequentialIndexes[playerId]];
+                playerSequentialIndexes[playerId] = (playerSequentialIndexes[playerId] + 1) % videoLinks.length;
+            }
+
+            if (nextLink) {
+                videoId = extractVideoId(nextLink);
+                if (videoId) {
+                    player.loadVideoById(videoId);
+                }
+            } else {
+                player.loadVideoById('');
+            }
+        }
+        
+        function startPlayback() {
+            const validLinks = Array.from(linkInputs)
+                .map(input => input.value)
+                .filter(url => extractVideoId(url));
+
+            if (validLinks.length === 0) {
+                alert(translations[langSelect.value].alert_no_links);
+                players.forEach(player => player.loadVideoById(''));
+                return;
+            }
+            
+            videoLinks = validLinks;
+            saveLinks();
+            const playMode = videoSelect.value;
+            
+            // Start playback for each player
+            players.forEach((player, index) => {
+                // Reset the sequential index for each player when starting
+                if (playMode === 'sequential') {
+                    playerSequentialIndexes[player.h.id] = index % videoLinks.length;
+                }
+                playNextVideoInPlayer(player, playMode);
+            });
+        }
+
+        function loadVideosAndStartPlayback() {
+            startPlayback();
+        }
+
+        function clearAllLinks() {
+            linkInputs.forEach(input => {
+                input.value = '';
+            });
+            videoLinks = [];
+            localStorage.removeItem('youtubeLinks');
+            players.forEach(player => {
+                player.loadVideoById('');
+            });
+        }
+
+        function exitPage() {
+            window.location.href = 'https://www.youtube.com/@nourchannel1995';
+        }
+
+        linkInputs.forEach(input => {
+            input.addEventListener('change', saveLinks);
+        });
+    </script>
+</body>
+</html>
